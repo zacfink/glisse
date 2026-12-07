@@ -132,7 +132,6 @@ make run        # build, then launch
 make test       # unit + fuzz tests (needs Xcode for XCTest)
 make probe      # capability report
 make diagnose   # live trackpad coordinates
-make icon       # regenerate Resources/AppIcon.icns from code
 make dmg        # dist/Glissé.dmg (run `make release` first)
 make clean
 ```
@@ -679,7 +678,6 @@ glisse/
 │   └── AppIcon.icns              generated from LogoArtwork.swift
 ├── Scripts/
 │   ├── build.sh                  filters SwiftPM's very verbose failures
-│   ├── make-icon.sh              wraps `Glisse --export-icon` + iconutil
 │   └── make-signing-identity.sh  optional stable local signing identity
 ├── docs/
 │   └── QA-CHECKLIST.md           manual hardware test sheet

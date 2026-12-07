@@ -12,7 +12,6 @@
 #   make diagnose   run the trackpad diagnostic in the terminal
 #   make test       unit + fuzz tests
 #   make dmg        dist/Glisse.dmg (after `make release`)
-#   make icon       regenerate Resources/AppIcon.icns
 #   make clean
 
 SHELL := /bin/bash
@@ -72,7 +71,7 @@ ifeq ($(origin DEVELOPER_DIR), undefined)
   endif
 endif
 
-.PHONY: all debug release build bundle run diagnose diagnose-appkit probe selftest haptictest hudtest test clean dmg icon signing-identity print-bin
+.PHONY: all debug release build bundle run diagnose diagnose-appkit probe selftest haptictest hudtest test clean dmg signing-identity print-bin
 
 all: debug
 
@@ -158,11 +157,6 @@ hudtest: build
 test:
 	$(SWIFT) test
 
-# ---------------------------------------------------------------------------
-# Icon: generated from code (no third-party artwork).
-# ---------------------------------------------------------------------------
-icon:
-	@$(SHELL) Scripts/make-icon.sh
 
 # ---------------------------------------------------------------------------
 # Disk image
